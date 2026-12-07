@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="cifrado" content="si">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14130f">
+<title>Recorrido 360°</title>
+<link rel="stylesheet" href="js/app.css">
+</head>
+<body>
+<div id="psv" aria-label="Vista panorámica 360°"></div>
+
+<header id="top">
+  <div class="brand glass">
+    <img id="logo" alt="" hidden>
+    <div><b id="t-title">Proyecto</b><small id="t-sub"></small></div>
+    <span class="sep"></span><span id="t-room"></span>
+  </div>
+  <div class="tools glass" role="toolbar" aria-label="Herramientas">
+    <button class="ib" data-toggle="#menu" aria-label="Estancias" aria-expanded="false" title="Estancias"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <button class="ib" id="btn-plano" aria-label="Ver planta" title="Planta amueblada"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 11h8M12 4v10M12 17v3M16 11h4"/></svg></button>
+    <button class="ib" id="btn-noche" aria-label="Ver de noche" aria-pressed="false" title="Día / noche" hidden><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    <button class="ib" id="btn-gyro" aria-label="Giroscopio" title="Mover con el giroscopio" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></button>
+    <button class="ib" id="btn-full" aria-label="Pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="ib" data-toggle="#info" aria-label="Información" aria-expanded="false" title="Información"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></button>
+  </div>
+</header>
+
+<nav id="menu" class="glass" aria-label="Estancias">
+  <h2>Estancias</h2>
+  <div id="menu-list"></div>
+</nav>
+
+<div id="mapwrap" class="open">
+  <div id="minimap" class="glass"></div>
+  <button class="mapbtn glass" data-toggle="#mapwrap" aria-label="Mostrar u ocultar el plano" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Plano</button>
+</div>
+
+<p id="hint" class="glass" role="status" hidden>Arrastra para mirar alrededor. Pulsa un nombre del suelo para ir allí.</p>
+
+<nav id="dock" class="glass" aria-label="Recorrido">
+  <button id="btn-prev" class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span><small>Anterior</small><b></b></span></button>
+  <button id="btn-donde" class="where" data-toggle="#menu" aria-expanded="false"><small>Estás en</small><b></b><em>Ver todo</em></button>
+  <button id="btn-next" class="step next"><span><small>Siguiente</small><b></b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+
+<div id="zoom" class="glass">
+  <button class="ib" id="btn-plus" aria-label="Acercar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="ib" id="btn-minus" aria-label="Alejar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+</div>
+
+<aside id="info" class="glass" aria-label="Información">
+  <h2>Sobre este recorrido</h2>
+  <p>Visita virtual 360° generada a partir del plano acotado de la vivienda. Arrastra para mirar alrededor y pulsa un nombre del suelo para ir allí. Con la barra de abajo recorres la casa en orden, y desde el plano saltas a cualquier punto.</p>
+  <p><b>Atajos:</b> flechas = girar · rueda / pellizco = zoom · <kbd>M</kbd> = plano · <kbd>Esc</kbd> = cerrar paneles.</p>
+  <p>Las imágenes son <b>ilustrativas</b>: las dimensiones proceden del plano; la altura de techo, los huecos, el mobiliario, los acabados y el entorno son una propuesta.</p>
+</aside>
+
+<dialog id="planoModal" aria-label="Planta amueblada">
+  <div class="plano-card glass">
+    <p class="plano-tit" id="plano-nombre">Pulsa un punto para ir allí</p>
+    <div id="plano-mapa"></div>
+    <div class="row"><a id="plano-dl" href="img/planta_amueblada.jpg" download>Descargar planta</a><button data-close autofocus>Cerrar</button></div>
+  </div>
+</dialog>
+
+<div id="splash">
+  <div class="in">
+    <img id="splash-logo" alt="" hidden>
+    <h1 id="splash-title">Proyecto Vivienda</h1>
+    <p id="splash-sub">Recorrido virtual 360°</p>
+    <form id="acceso" hidden>
+      <label for="clave">Escribe la contraseña</label>
+      <input id="clave" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+      <button type="submit">Entrar</button>
+      <p role="alert"></p>
+    </form>
+    <button id="btn-start" disabled>Cargando…</button>
+    <small>Se ve mejor a pantalla completa.</small>
+  </div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

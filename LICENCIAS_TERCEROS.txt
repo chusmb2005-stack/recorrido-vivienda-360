@@ -1,0 +1,3 @@
+Photo Sphere Viewer 5.15.1 y plugins (markers, gyroscope) - MIT - © Damien "Mistic100" Sorel - https://photo-sphere-viewer.js.org/
+three.js r187 - MIT - © three.js authors - https://threejs.org/
+Recursos 3D, texturas y HDRI: Poly Haven (CC0 1.0) - ver registro_recursos.md en el informe.
